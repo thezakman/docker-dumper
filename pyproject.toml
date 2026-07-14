@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "docker-dumper"
+dynamic = ["version"]
+description = "Pull Docker images and extract their filesystem layers into a local directory."
+license = "MIT"
+requires-python = ">=3.8"
+authors = [{ name = "TheZakMan" }]
+keywords = ["docker", "container", "forensics", "rootfs", "extract"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: System Administrators",
+    "Operating System :: MacOS",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: System :: Systems Administration",
+    "Topic :: Utilities",
+]
+
+[project.scripts]
+docker-dumper = "docker_dumper.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/thezakman/docker-dumper"
+
+[tool.setuptools.dynamic]
+version = {attr = "docker_dumper.__version__"}
+
+[tool.setuptools.packages.find]
+include = ["docker_dumper*"]
